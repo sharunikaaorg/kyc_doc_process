@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Flow — Document Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="page">
+    <div class="noise" aria-hidden="true"></div>
+    <div class="glow glow--1" aria-hidden="true"></div>
+    <div class="glow glow--2" aria-hidden="true"></div>
+
+    <header class="nav-bar glass">
+        <div class="nav-bar__inner container-wide">
+            <a href="/" class="brand">
+                <span class="brand__mark"><i class="fas fa-fingerprint"></i></span>
+                <span class="brand__text">
+                    <span class="brand__title">KYC Flow</span>
+                    <span class="brand__tag">Indian IDs · MVP</span>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="nav-links__a nav-links__a--active">Upload</a>
+                <a href="/demo" class="nav-links__a">Capabilities</a>
+            </nav>
+            <div class="nav-meta">
+                <span class="pill pill--live"><span class="pill__dot"></span> Groq</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main container-wide">
+        <section class="hero">
+            <div class="hero__copy">
+                <p class="eyebrow">Multi-agent pipeline</p>
+                <h1 class="hero__title">
+                    Turn scans into <span class="gradient-text">structured KYC</span> in seconds.
+                </h1>
+                <p class="hero__lead">
+                    Upload a PDF or image. We classify the doc, extract fields with LLM guidance,
+                    validate in parallel, and mask Aadhaar before anything leaves the browser response.
+                </p>
+                <div class="hero__chips">
+                    <span class="chip"><i class="fas fa-file-pdf"></i> PDF</span>
+                    <span class="chip"><i class="fas fa-image"></i> PNG / JPG</span>
+                    <span class="chip"><i class="fas fa-shield-halved"></i> Masked Aadhaar</span>
+                    <span class="chip"><i class="fas fa-bolt"></i> Parallel checks</span>
+                </div>
+            </div>
+            <div class="hero__pipeline glass-panel">
+                <p class="panel-label">Pipeline</p>
+                <ol class="pipeline-steps">
+                    <li><span class="step-num">1</span> Ingest</li>
+                    <li><span class="step-num">2</span> Classify</li>
+                    <li><span class="step-num">3</span> Extract</li>
+                    <li><span class="step-num">4</span> Validate ∥ Mask</li>
+                    <li><span class="step-num">5</span> Respond</li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="workspace">
+            <div class="workspace__upload glass-panel">
+                <div class="panel-head">
+                    <div>
+                        <h2 class="panel-title">Drop zone</h2>
+                        <p class="panel-sub">Max 10 MB · PDF or image</p>
+                    </div>
+                    <button type="button" class="btn-icon" id="btn-focus-upload" title="Focus upload">
+                        <i class="fas fa-maximize"></i>
+                    </button>
+                </div>
+
+                <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload document">
+                    <input type="file" id="file-input" class="visually-hidden" accept=".pdf,.png,.jpg,.jpeg,.tiff,.tif">
+                    <div class="drop-zone-content">
+                        <div class="drop-icon-wrap">
+                            <i class="fas fa-cloud-arrow-up"></i>
+                        </div>
+                        <p class="drop-title">Drag & drop your document</p>
+                        <p class="drop-hint">or click anywhere in this panel</p>
+                        <button type="button" class="btn btn-primary" id="btn-browse">
+                            <i class="fas fa-folder-open"></i> Browse files
+                        </button>
+                        <p class="drop-foot">Tip: click the drop zone, then paste a screenshot (<kbd>Ctrl</kbd><kbd>V</kbd> / <kbd>⌘</kbd><kbd>V</kbd>).</p>
+                    </div>
+                    <div id="file-preview" class="file-preview hidden">
+                        <div class="file-preview__row">
+                            <div class="file-thumb"><i class="fas fa-file-lines"></i></div>
+                            <div class="file-meta">
+                                <div class="file-name" id="file-name"></div>
+                                <div class="file-size" id="file-size"></div>
+                            </div>
+                            <button type="button" class="btn btn-ghost btn-icon-only" onclick="clearFile()" aria-label="Remove file">
+                                <i class="fas fa-xmark"></i>
+                            </button>
+                        </div>
+                        <button type="button" class="btn btn-accent btn-block" onclick="processDocument()">
+                            <i class="fas fa-wand-magic-sparkles"></i> Run pipeline
+                        </button>
+                    </div>
+                </div>
+
+                <div id="progress-container" class="progress-block hidden">
+                    <div class="progress-head">
+                        <span class="progress-label">Working</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text" id="progress-text">Initializing…</p>
+                </div>
+            </div>
+
+            <aside class="workspace__side">
+                <div class="glass-panel tip-card">
+                    <p class="panel-label">Tips</p>
+                    <ul class="tip-list">
+                        <li><i class="fas fa-camera"></i> Flat, well-lit scans improve OCR.</li>
+                        <li><i class="fas fa-language"></i> Aadhaar uses English + Hindi OCR hints.</li>
+                        <li><i class="fas fa-lock"></i> Full Aadhaar never appears in the JSON we show.</li>
+                    </ul>
+                </div>
+                <div class="glass-panel stats-card">
+                    <p class="panel-label">Supported</p>
+                    <div class="stat-grid">
+                        <span>Aadhaar</span><span>PAN</span><span>Voter ID</span>
+                        <span>DL</span><span>Passport</span>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section id="results-container" class="results-section hidden">
+            <div id="success-result" class="result-card result-card--ok glass-panel hidden">
+                <div class="result-card__head">
+                    <div class="result-card__title">
+                        <i class="fas fa-circle-check"></i>
+                        <span>Extraction complete</span>
+                    </div>
+                    <div class="result-actions">
+                        <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-json" title="Copy response JSON">
+                            <i class="fas fa-copy"></i> Copy JSON
+                        </button>
+                    </div>
+                </div>
+                <div class="result-meta">
+                    <div class="meta-block">
+                        <span class="meta-label">Document</span>
+                        <span id="doc-type" class="doc-type-badge"></span>
+                    </div>
+                    <div class="meta-block meta-block--grow">
+                        <span class="meta-label">Classifier confidence</span>
+                        <div class="confidence-row">
+                            <div class="confidence-track">
+                                <div id="confidence-bar" class="confidence-fill"></div>
+                            </div>
+                            <span id="confidence-text" class="confidence-value"></span>
+                        </div>
+                    </div>
+                    <div class="meta-block">
+                        <span class="meta-label">Masked</span>
+                        <span id="masked-pill" class="pill pill--neutral">—</span>
+                    </div>
+                </div>
+
+                <div class="result-grid">
+                    <div class="result-col">
+                        <h3 class="section-title">Fields</h3>
+                        <div id="extracted-fields" class="fields-stack"></div>
+                    </div>
+                    <div class="result-col">
+                        <h3 class="section-title">Per-field scores</h3>
+                        <div id="field-confidence" class="scores-stack"></div>
+                        <div id="warnings-section" class="warnings-wrap hidden">
+                            <h3 class="section-title section-title--warn"><i class="fas fa-triangle-exclamation"></i> Warnings</h3>
+                            <div id="warnings-list"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error-result" class="result-card result-card--err glass-panel hidden">
+                <div class="result-card__head result-card__head--err">
+                    <div class="result-card__title">
+                        <i class="fas fa-circle-xmark"></i>
+                        <span>Something went wrong</span>
+                    </div>
+                </div>
+                <p id="error-message" class="err-title"></p>
+                <p id="error-detail" class="err-detail"></p>
+            </div>
+
+            <div class="results-actions">
+                <button type="button" class="btn btn-primary" onclick="resetForm()">
+                    <i class="fas fa-rotate-right"></i> Process another
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container-wide footer__inner">
+            <span>Built for Indian KYC docs · No persistence by default</span>
+            <span class="footer__sep">·</span>
+            <a href="/demo">See capabilities</a>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
