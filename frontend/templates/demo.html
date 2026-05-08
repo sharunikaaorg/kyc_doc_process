@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capabilities — KYC Flow</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body class="page">
+    <div class="noise" aria-hidden="true"></div>
+    <div class="glow glow--1" aria-hidden="true"></div>
+    <div class="glow glow--2" aria-hidden="true"></div>
+
+    <header class="nav-bar glass">
+        <div class="nav-bar__inner container-wide">
+            <a href="/" class="brand">
+                <span class="brand__mark"><i class="fas fa-fingerprint"></i></span>
+                <span class="brand__text">
+                    <span class="brand__title">KYC Flow</span>
+                    <span class="brand__tag">Capabilities</span>
+                </span>
+            </a>
+            <nav class="nav-links">
+                <a href="/" class="nav-links__a">Upload</a>
+                <a href="/demo" class="nav-links__a nav-links__a--active">Capabilities</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main container-wide">
+        <section class="demo-hero">
+            <p class="eyebrow">What we handle</p>
+            <h1 class="hero__title">Five Indian IDs, <span class="gradient-text">one calm UI</span>.</h1>
+            <p class="hero__lead">
+                Each card below mirrors what the backend extracts and validates — including masking rules for Aadhaar and parallel validation steps.
+            </p>
+        </section>
+
+        <div class="demo-grid">
+            <article class="showcase-card glass-panel doc-type-aadhaar">
+                <div class="showcase-card__icon"><i class="fas fa-id-card"></i></div>
+                <h2 class="showcase-card__title">Aadhaar</h2>
+                <p class="showcase-card__desc">Name, DOB, gender, address — number always masked in responses.</p>
+                <ul class="showcase-list">
+                    <li><i class="fas fa-check"></i> Luhn validation</li>
+                    <li><i class="fas fa-shield-halved"></i> XXXX XXXX + last 4</li>
+                </ul>
+            </article>
+
+            <article class="showcase-card glass-panel doc-type-pan">
+                <div class="showcase-card__icon"><i class="fas fa-credit-card"></i></div>
+                <h2 class="showcase-card__title">PAN</h2>
+                <p class="showcase-card__desc">Strict pattern checks on the permanent account number.</p>
+                <ul class="showcase-list">
+                    <li><i class="fas fa-check"></i> Regex ABCDE1234F</li>
+                    <li><i class="fas fa-user"></i> Father’s name</li>
+                </ul>
+            </article>
+
+            <article class="showcase-card glass-panel doc-type-voter_id">
+                <div class="showcase-card__icon"><i class="fas fa-check-to-slot"></i></div>
+                <h2 class="showcase-card__title">Voter ID</h2>
+                <p class="showcase-card__desc">Relative name, constituency, and flexible address layouts.</p>
+                <ul class="showcase-list">
+                    <li><i class="fas fa-check"></i> EPIC-style IDs</li>
+                    <li><i class="fas fa-map-pin"></i> Address parse</li>
+                </ul>
+            </article>
+
+            <article class="showcase-card glass-panel doc-type-driving_licence">
+                <div class="showcase-card__icon"><i class="fas fa-car"></i></div>
+                <h2 class="showcase-card__title">Driving licence</h2>
+                <p class="showcase-card__desc">Validity window + vehicle classes as structured arrays.</p>
+                <ul class="showcase-list">
+                    <li><i class="fas fa-calendar-xmark"></i> Expiry warnings</li>
+                    <li><i class="fas fa-list"></i> LMV / MCWG etc.</li>
+                </ul>
+            </article>
+
+            <article class="showcase-card glass-panel showcase-card--wide doc-type-passport">
+                <div class="showcase-card__icon"><i class="fas fa-passport"></i></div>
+                <h2 class="showcase-card__title">Passport</h2>
+                <p class="showcase-card__desc">MRZ parsing hooks + biographical cross-checks when MRZ is present.</p>
+                <ul class="showcase-list showcase-list--inline">
+                    <li><i class="fas fa-barcode"></i> MRZ checksums</li>
+                    <li><i class="fas fa-earth-asia"></i> ISO nationality</li>
+                    <li><i class="fas fa-calendar"></i> Expiry alignment</li>
+                </ul>
+            </article>
+        </div>
+
+        <section class="features-strip glass-panel">
+            <div class="features-strip__item">
+                <span class="features-strip__icon"><i class="fas fa-wand-magic-sparkles"></i></span>
+                <div>
+                    <h3 class="features-strip__h">Groq-powered extraction</h3>
+                    <p class="features-strip__p">Schema-guided JSON with per-field confidence.</p>
+                </div>
+            </div>
+            <div class="features-strip__item">
+                <span class="features-strip__icon"><i class="fas fa-layer-group"></i></span>
+                <div>
+                    <h3 class="features-strip__h">Parallel validation</h3>
+                    <p class="features-strip__p">Validators and maskers run together before the response ships.</p>
+                </div>
+            </div>
+            <div class="features-strip__item">
+                <span class="features-strip__icon"><i class="fas fa-eye-slash"></i></span>
+                <div>
+                    <h3 class="features-strip__h">No noisy chrome</h3>
+                    <p class="features-strip__p">Paste screenshots, drag PDFs, copy JSON — fast MVP UX.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="demo-cta">
+            <a href="/" class="btn btn-primary btn-lg-ish"><i class="fas fa-arrow-right"></i> Open upload</a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container-wide footer__inner">
+            <span>KYC Flow MVP</span>
+            <span class="footer__sep">·</span>
+            <a href="/">Back to upload</a>
+        </div>
+    </footer>
+</body>
+</html>
